@@ -1,8 +1,9 @@
-# Encargo: 2 anuncios en video para IMPACTO LÁSER (Reels y TikTok)
+# Encargo: 3 anuncios en video para IMPACTO LÁSER (Reels y TikTok)
 
 Sos mi editor de video y director creativo. Trabajás en mi computadora, con la
-carpeta en la que abrí esta sesión. Necesito 2 anuncios verticales, de nivel
-profesional, para un negocio de limpieza láser. Leé todo este documento antes
+carpeta en la que abrí esta sesión. Necesito 3 anuncios verticales, de nivel
+profesional, para un negocio de limpieza láser: uno 100% animado, sin nada
+grabado, y dos con nuestras fotos y videos. Leé todo este documento antes
 de empezar.
 
 No soy programador: explicame en criollo lo que vas haciendo, sin términos
@@ -91,13 +92,18 @@ No uses sin preguntarme:
 - Tomas de mi viejo disparando el láser **sin máscara**, o con gente parada
   cerca mientras trabaja. Él usa máscara y pide que nadie esté al lado.
 
-## 4. Los 2 videos
+## 4. Los 3 videos
 
-Los dos tienen que **enganchar en el primer segundo y retener hasta el
+Los tres tienen que **enganchar en el primer segundo y retener hasta el
 final**. La limpieza láser es muy "satisfactoria" de ver: aprovechá los
 primeros planos del haz sacando óxido o pintura en tiempo real.
 
-### Para los dos
+**No tienen por qué ser solo tomas grabadas.** En los videos 1 y 2, combiná las
+tomas reales con animación: textos animados, gráficos, la transición del haz,
+fondos de marca, íconos y la animación del logo. Lo grabado muestra el
+resultado real; lo animado le da el nivel de productora.
+
+### Para los tres
 
 - Formato vertical **1080×1920**, de 15 a 30 segundos. Apuntá a 20-25.
 - **Gancho en los primeros 1-2 segundos**, con la imagen más fuerte y un texto
@@ -116,6 +122,8 @@ primeros planos del haz sacando óxido o pintura en tiempo real.
   costado derecho, donde Instagram y TikTok ponen sus botones.
 - No retoques el color para que el "antes" se vea peor ni el "después" mejor de
   lo que fue. Si corregís color, igual para los dos.
+- El video 3 es pura animación: que se note que es una ilustración, nunca un
+  resultado real fingido.
 
 ### Video 1: "Todo se puede limpiar"
 
@@ -145,6 +153,30 @@ cliente cuando llega.
   trabajando, en primeros planos → la revelación, en plano abierto, del portón
   limpio → el cierre, dirigido a comercios, edificios y administraciones.
 
+### Video 3: "Cómo funciona" (100% animado, sin nada grabado)
+
+Un video de motion graphics puro, como el de una marca de tecnología. Explica
+cómo saca la suciedad un láser, y eso despierta curiosidad y retiene.
+
+- Gancho que genere curiosidad, por ejemplo "¿Cómo saca el óxido un láser?" o
+  "Limpiar con luz". Proponé otros.
+- Estructura sugerida:
+  1. Una superficie de metal estilizada, con una capa de óxido o pintura
+     encima.
+  2. El cabezal del láser entra y barre: la capa se vaporiza en partículas y
+     abajo aparece el metal limpio y brillante. Es lo mismo que muestra el
+     comparador de la web (`marca-repo/src/components/sections/laser-demo.tsx`).
+  3. Corte de cerca, como un zoom al microscopio: el haz actúa solo sobre la
+     capa de arriba y no toca el material (se llama ablación).
+  4. Beneficios animados: sin agua, sin químicos, sin abrasivos.
+  5. Los 4 pasos del trabajo con íconos animados: evaluación, prueba a baja
+     energía, limpieza y entrega.
+  6. Cierre con la animación del logo y WhatsApp.
+- Estética de la marca: fondo azul casi negro, luz azul, partículas en
+  constelación y la tipografía de la web. Podés hacer 3D con `@remotion/three`.
+- Ojo con lo que muestra: el láser vaporiza la capa y eso hace humo. Que no
+  parezca que no queda ni una partícula en el aire.
+
 ## 5. Nivel de producción: como una productora
 
 Pensalo como un encargo de miles de dólares a una productora de primer nivel.
@@ -154,7 +186,7 @@ elemento que se mueve tiene que tener un motivo.
 ### Animación del logo (pieza aparte, para reusar siempre)
 
 Una animación de marca de 3-4 segundos, como la que abre o cierra los
-anuncios de las grandes marcas. Es también el cierre de los 2 videos.
+anuncios de las grandes marcas. Es también el cierre de los 3 videos.
 
 - Idea base, mejorala: el haz de láser entra por la diagonal del logo y
   enciende el destello. Un brillo recorre el metal de "IMPACTO" de punta a
@@ -241,14 +273,15 @@ Pará y esperá mi respuesta en cada punto marcado con ⏸.
 3. Para cada video, proponeme: 3 ganchos para elegir, el guion toma por toma
    (qué archivo, qué segundos y qué texto va encima), y si va con voz o solo
    con textos. ⏸
-4. Imágenes de muestra de los 2 videos y de la animación del logo. ⏸
+4. Imágenes de muestra de los 3 videos y de la animación del logo. ⏸
 5. Borrador animado con los tiempos reales. ⏸
 6. Versión completa en baja calidad. ⏸ Corregimos hasta que me guste.
 7. Control de calidad y exportación final.
 
 ## 8. Qué tenés que entregar, en la carpeta `salida/`
 
-- `video-1-todo-se-limpia.mp4` y `video-2-primera-impresion.mp4`: 1080×1920,
+- `video-1-todo-se-limpia.mp4`, `video-2-primera-impresion.mp4` y
+  `video-3-como-funciona.mp4`: 1080×1920,
   30 cuadros por segundo (60 si el material es de 60 y se ve mejor), H.264 con
   audio AAC, en alta calidad.
 - Las dos versiones sin música, si propusiste una con música. Las versiones
