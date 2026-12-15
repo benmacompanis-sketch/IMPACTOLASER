@@ -34,14 +34,17 @@ imágenes.** Las IA deforman las letras: así se metieron los dos errores de
 tildes que tenía el logo original ("LÁSER" con el acento deformado y
 "dañàr"). Ya están corregidos en estos archivos.
 
-| Versión | Para qué | Dónde está |
-|---|---|---|
-| Con fondo negro (1280×853) | Videos, perfil de redes | `public/logo.jpg` del repo |
-| Sin fondo, para fondos oscuros (848×284) | Encima de videos o fotos oscuras | `public/logo-transparent.png` del repo |
-| Con fondo blanco | Documentos, presupuestos | Se pasó por el chat de la web |
-| Sin fondo, para fondos claros | Encima de fondos claros | Se pasó por el chat de la web |
+Las 4 versiones están en la carpeta `marca/logos/` del repo:
+
+| Archivo | Para qué |
+|---|---|
+| `IMPACTO-LASER-logo-fondo-negro.png` (1280×853) | Videos, perfil de redes |
+| `IMPACTO-LASER-logo-sin-fondo-para-fondos-oscuros.png` (849×283) | Encima de videos o fotos oscuras |
+| `IMPACTO-LASER-logo-fondo-blanco.png` (1280×853) | Documentos, presupuestos |
+| `IMPACTO-LASER-logo-sin-fondo-para-fondos-claros.png` (849×283) | Encima de fondos claros |
 
 - Repo: https://github.com/benmacompanis-sketch/IMPACTOLASER
+- Se regeneran desde `public/logo.jpg` con `scripts/make-logo-versions.mjs`.
 - El logo original es una imagen de 1280 px de ancho: alcanza para pantallas,
   no para imprimir en grande (carteles, vinilos).
 - El logo con letras plateadas no se ve sobre fondos claros: ahí va la versión
