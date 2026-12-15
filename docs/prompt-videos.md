@@ -31,11 +31,31 @@ Instalá lo que necesites. Claude Code te va a pedir mi permiso para cada
 cosa, y está bien. Usá solo programas gratis de verdad: nada crackeado y nada
 que deje marca de agua.
 
-- **Node.js** (versión LTS) y **FFmpeg** (con `ffprobe`).
-- **Remotion**, para armar los videos con código. Creá el proyecto con
+**Elegí la mejor herramienta para cada parte.** Podés combinar varias en un
+mismo video, como hace una productora (3D en un programa, armado y textos en
+otro), o usar una distinta para cada video. Contame qué elegiste y por qué.
+Esta es la combinación que te recomiendo:
+
+- **Remotion: el armado final de los 3 videos.** Hace de mesa de edición y
+  composición: tomas, textos animados, transiciones, gráficos, sonido y la
+  animación del logo. Se programa en React, así que es preciso y se puede
+  cambiar cualquier detalle y volver a exportar. Creá el proyecto con
   `npx create-video@latest --skills`, que instala las skills oficiales de
-  Remotion para Claude. Usá `/remotion-best-practices`. Es gratis porque somos
-  menos de 3 personas.
+  Remotion para Claude, y usá `/remotion-best-practices`. Es gratis porque
+  somos menos de 3 personas. Para 3D liviano adentro de Remotion:
+  `@remotion/three`.
+- **Blender: las escenas 3D de calidad cine.** Ideal para el video 3 (una
+  placa de metal con óxido y el láser vaporizándolo en primer plano, con luz
+  real, reflejos y profundidad de campo) y para darle volumen y luz a la
+  animación del logo. Es gratis y se maneja con Python desde la consola
+  (`blender -b -P script.py`). Renderizá secuencias PNG con transparencia y
+  componelas en Remotion. Antes, mirá qué placa de video tiene la compu y
+  elegí el motor (EEVEE es rápido; Cycles es más realista pero lento).
+  Avisame antes de lanzar un render que vaya a tardar más de 30 minutos.
+- **FFmpeg** (con `ffprobe`): para preparar las tomas: analizarlas,
+  recortarlas, estabilizarlas, limpiarles el grano, corregir el color y
+  pasarlas a vertical.
+- **Node.js** (versión LTS), que lo necesita Remotion.
 - Tipografías **Space Grotesk** e **Inter**, con `@remotion/google-fonts`.
 - Opcional, para pulir los textos: la skill humanizer
   (`git clone https://github.com/blader/humanizer.git ~/.claude/skills/humanizer`).
@@ -49,6 +69,8 @@ que deje marca de agua.
 - **IA para generar imágenes o video:** solo para elementos gráficos, como
   fondos o efectos de luz. Nunca para inventar resultados ni reemplazar
   tomas reales.
+- Si para algo puntual encontrás una herramienta gratis que dé un resultado
+  claramente mejor, proponémela.
 
 Antes de bajar mucho material, fijate cuánto espacio libre queda en el disco.
 
@@ -67,8 +89,9 @@ iniciar sesión una vez:
 3. Listá las carpetas (`rclone lsd impacto:`) y buscá estas dos. Puede que los
    nombres cambien en mayúsculas o tildes; si no las encontrás o dudás,
    preguntame.
-   - **"materiales impacto laser"**: todo el trabajo de hoy del portón.
-     Va a `material/trabajo-de-hoy/`.
+   - **"materiales impacto laser"**: está el portón que limpiamos el
+     **15/12/2026**, pero mi vieja también está subiendo cosas de otros días.
+     Bajala entera a `material/materiales-impacto-laser/`.
    - **"impacto laser y restauracion"**: el resto de los trabajos. Va a
      `material/otros-trabajos/`.
 4. **Ignorá todo lo que se llame "restauración"** (con o sin tilde, en
@@ -78,8 +101,17 @@ iniciar sesión una vez:
 5. Antes de bajar, mostrame la lista de archivos con su peso total y fijate
    cuánto espacio libre hay en el disco. ⏸
 6. Bajalos en su calidad original, por ejemplo:
-   `rclone copy "impacto:materiales impacto laser" "material/trabajo-de-hoy" --ignore-case --exclude "*restauraci*n*" --exclude "*restauraci*n*/**" -P`
+   `rclone copy "impacto:materiales impacto laser" "material/materiales-impacto-laser" --ignore-case --exclude "*restauraci*n*" --exclude "*restauraci*n*/**" -P`
    y lo mismo con la otra carpeta hacia `material/otros-trabajos`.
+7. **Separá el portón del 15/12/2026 del resto** y copiá solo esos archivos a
+   `material/trabajo-de-hoy/`. Para distinguirlos, cruzá estas tres pistas:
+   - **Hora de subida a Drive:** lo del portón se subió el 15/12/2026 hasta las
+     **10:50 de Argentina** (13:50 UTC). Lo que se subió después es de otros
+     días. La ves con `rclone lsjson --metadata`.
+   - **Fecha de grabación** guardada en el archivo (`ffprobe` en los videos,
+     datos EXIF en las fotos): el portón es del 15/12/2026.
+   - **Lo que se ve:** el mismo portón, el mismo lugar, la misma luz.
+   Si las pistas no coinciden o dudás con algún archivo, preguntame.
 
 Puede haber fotos y videos de muchos trabajos, de la máquina y de mi viejo
 trabajando.
