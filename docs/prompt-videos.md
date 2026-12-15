@@ -54,12 +54,35 @@ Antes de bajar mucho material, fijate cuánto espacio libre queda en el disco.
 
 ## 3. El material
 
-- Todo lo que tengo está en `material/`. Puede haber fotos y videos sueltos de
-  muchos trabajos, de la máquina y de mi viejo trabajando.
-- El trabajo de hoy (un portón o fachada) está en `material/trabajo-de-hoy/`.
-- Si te paso un link de Google Drive y tenés el conector de Drive, usalo para
-  ver y bajar los archivos. Si no lo tenés, pedime que baje la carpeta. Para
-  editar, los videos tienen que estar en la compu.
+Las fotos y videos están en Google Drive, en una cuenta de Google **distinta**
+de la que uso con Claude. Bajalos vos, sin que yo tenga que hacer nada más que
+iniciar sesión una vez:
+
+1. Instalá **rclone**, que es gratis y sirve para copiar archivos de Drive (en
+   Windows: `winget install Rclone.Rclone`).
+2. Creá la conexión con permiso de **solo lectura**:
+   `rclone config create impacto drive scope=drive.readonly`
+   Se va a abrir el navegador: avisame que elija **la otra cuenta** y toque
+   "Permitir". Nunca pidas permisos de escritura ni borres nada en mi Drive.
+3. Listá las carpetas (`rclone lsd impacto:`) y buscá estas dos. Puede que los
+   nombres cambien en mayúsculas o tildes; si no las encontrás o dudás,
+   preguntame.
+   - **"materiales impacto laser"**: todo el trabajo de hoy del portón.
+     Va a `material/trabajo-de-hoy/`.
+   - **"impacto laser y restauracion"**: el resto de los trabajos. Va a
+     `material/otros-trabajos/`.
+4. **Ignorá todo lo que se llame "restauración"** (con o sin tilde, en
+   mayúsculas o minúsculas): archivos y carpetas, en las dos carpetas. Ojo:
+   el nombre de la segunda carpeta también tiene esa palabra, pero esa sí se
+   usa; lo que se ignora es lo que está adentro.
+5. Antes de bajar, mostrame la lista de archivos con su peso total y fijate
+   cuánto espacio libre hay en el disco. ⏸
+6. Bajalos en su calidad original, por ejemplo:
+   `rclone copy "impacto:materiales impacto laser" "material/trabajo-de-hoy" --ignore-case --exclude "*restauraci*n*" --exclude "*restauraci*n*/**" -P`
+   y lo mismo con la otra carpeta hacia `material/otros-trabajos`.
+
+Puede haber fotos y videos de muchos trabajos, de la máquina y de mi viejo
+trabajando.
 
 ### Paso 1: inventario. Mirá todo y entendé qué es cada cosa
 
@@ -269,14 +292,15 @@ Además de las reglas de la ficha:
 Pará y esperá mi respuesta en cada punto marcado con ⏸.
 
 1. Instalá las herramientas y contame qué instalaste.
-2. Hacé el inventario y mandame las preguntas. ⏸
-3. Para cada video, proponeme: 3 ganchos para elegir, el guion toma por toma
+2. Conectate a mi Drive y mostrame qué vas a bajar. ⏸ Después bajalo.
+3. Hacé el inventario y mandame las preguntas. ⏸
+4. Para cada video, proponeme: 3 ganchos para elegir, el guion toma por toma
    (qué archivo, qué segundos y qué texto va encima), y si va con voz o solo
    con textos. ⏸
-4. Imágenes de muestra de los 3 videos y de la animación del logo. ⏸
-5. Borrador animado con los tiempos reales. ⏸
-6. Versión completa en baja calidad. ⏸ Corregimos hasta que me guste.
-7. Control de calidad y exportación final.
+5. Imágenes de muestra de los 3 videos y de la animación del logo. ⏸
+6. Borrador animado con los tiempos reales. ⏸
+7. Versión completa en baja calidad. ⏸ Corregimos hasta que me guste.
+8. Control de calidad y exportación final.
 
 ## 8. Qué tenés que entregar, en la carpeta `salida/`
 
