@@ -44,6 +44,10 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     scroll-behavior: auto; /* Lenis handles smooth scroll */
+    scrollbar-color: #2f8bff #070b16; /* barra de scroll: azul láser sobre el fondo */
+    /* Reserva el lugar de la barra desde el arranque: la intro bloquea el
+       scroll y, sin esto, el contenido saltaría de costado cuando aparece. */
+    scrollbar-gutter: stable;
   }
 
   body {
@@ -51,8 +55,6 @@
     background-color: #04060d;
     overflow-x: hidden;
     font-feature-settings: "ss01", "cv01", "cv03";
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none; /* legacy Edge */
   }
 
   /* Remove the legacy ~300ms tap delay → buttons/links respond instantly */
@@ -69,19 +71,18 @@
     color: #ffffff;
   }
 
-  /* Hidden scrollbar — Lenis + the top progress bar provide scroll feedback,
-     and a native scrollbar can't be drawn under the custom cursor. */
-  ::-webkit-scrollbar {
-    width: 0;
-    height: 0;
-    display: none;
-  }
-
-  /* Hide native cursor on devices that support a fine pointer (custom cursor takes over) */
-  @media (hover: hover) and (pointer: fine) {
-    body.has-custom-cursor,
-    body.has-custom-cursor * {
-      cursor: none !important;
+  /* Barra de scroll para navegadores sin scrollbar-color (Safari viejo) */
+  @supports not (scrollbar-color: auto) {
+    ::-webkit-scrollbar {
+      width: 12px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070b16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2f8bff;
+      border: 3px solid #070b16;
+      border-radius: 999px;
     }
   }
 }

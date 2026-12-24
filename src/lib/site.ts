@@ -46,9 +46,9 @@ export const socials: Social[] = [
   {
     key: "instagram",
     label: "Instagram",
-    handle: "Próximamente",
-    href: "",
-    soon: true,
+    handle: "@impactolaser.arg",
+    href: "https://www.instagram.com/impactolaser.arg/",
+    soon: false,
   },
   {
     key: "tiktok",

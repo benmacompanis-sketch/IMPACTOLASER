@@ -13,8 +13,8 @@ agua, sin químicos y sin abrasivos. El dueño es quien opera la máquina.
 - Mail: impactolaser.arg@gmail.com
 - Web: https://impactolaser.vercel.app
 - Ubicación: Buenos Aires, Argentina
-- Redes (Instagram, TikTok, YouTube, Facebook): todavía no existen. No poner
-  usuarios inventados.
+- Instagram: @impactolaser.arg
+- TikTok, YouTube y Facebook: todavía no existen. No poner usuarios inventados.
 
 ## Nombre y slogan
 
