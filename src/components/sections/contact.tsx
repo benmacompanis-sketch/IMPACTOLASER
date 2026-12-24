@@ -3,7 +3,7 @@
 import type React from "react";
 
 import { useEffect, useState } from "react";
-import { Mail, Phone, ArrowUpRight, type LucideIcon } from "lucide-react";
+import { Mail, MapPin, Phone, ArrowUpRight, type LucideIcon } from "lucide-react";
 
 import { TextReveal } from "@/components/effects/text-reveal";
 import { Reveal, RevealChild, RevealGroup } from "@/components/effects/reveal";
@@ -17,8 +17,8 @@ type Dot = { x: number; y: number; size: number; dur: number; delay: number };
 type Method = {
   label: string;
   value: string;
-  href: string;
-  soon: boolean;
+  /** Sin href, la tarjeta es sólo informativa. */
+  href?: string;
   Icon: LucideIcon | ((props: { className?: string }) => React.JSX.Element);
 };
 
@@ -27,16 +27,18 @@ const methods: Method[] = [
     label: "Correo",
     value: site.email,
     href: `mailto:${site.email}`,
-    soon: false,
     Icon: Mail,
   },
-  ...socials.map((s) => ({
-    label: s.label,
-    value: s.handle,
-    href: s.href,
-    soon: s.soon,
-    Icon: socialIconMap[s.key],
-  })),
+  // Sólo las redes que ya existen: al activar otra en site.ts aparece sola.
+  ...socials
+    .filter((s) => !s.soon)
+    .map((s) => ({
+      label: s.label,
+      value: s.handle,
+      href: s.href,
+      Icon: socialIconMap[s.key],
+    })),
+  { label: "Ubicación", value: site.location, Icon: MapPin },
 ];
 
 export function Contact() {
@@ -89,16 +91,15 @@ export function Contact() {
           </Reveal>
           <h2 className="font-display text-[clamp(2rem,5vw,3.6rem)] font-bold leading-[1.04] tracking-tight">
             <span>
-              <TextReveal text="¿TENÉS UNA SUPERFICIE" className="text-gradient" />
+              <TextReveal text="¿QUÉ SUPERFICIE" className="text-gradient" />
             </span>{" "}
             <span>
-              <TextReveal text="QUE NECESITA RECUPERARSE?" delay={0.2} className="text-gradient-laser" />
+              <TextReveal text="QUERÉS RECUPERAR?" delay={0.2} className="text-gradient-laser" />
             </span>
           </h2>
           <Reveal delay={0.2}>
             <p className="mx-auto mt-6 max-w-2xl text-base text-muted-foreground sm:text-lg">
-              Solicitá una evaluación profesional y descubrí cómo la limpieza laser
-              puede restaurar y recuperar superficies sin dañarlas.
+              Contanos cuál es y te asesoramos sin compromiso.
             </p>
           </Reveal>
         </div>
@@ -110,12 +111,12 @@ export function Contact() {
             <div className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-[#1faa52]/15 blur-[90px]" />
 
             <div className="flex flex-col items-center gap-8 md:flex-row md:items-center md:justify-between md:text-left">
-              <div className="flex items-center gap-5">
+              <div className="flex flex-col items-center gap-5 sm:flex-row">
                 <div className="relative flex size-16 shrink-0 items-center justify-center rounded-2xl bg-[#1faa52] text-white shadow-[0_10px_40px_-8px_rgba(31,170,82,0.8)]">
                   <WhatsappIcon className="size-8" />
                   <span className="absolute inset-0 rounded-2xl bg-[#25D366]/30 blur-md" />
                 </div>
-                <div className="text-center md:text-left">
+                <div className="text-center sm:text-left">
                   <p className="text-xs font-medium uppercase tracking-[0.25em] text-laser-300/70">
                     WhatsApp directo
                   </p>
@@ -123,7 +124,7 @@ export function Contact() {
                     href={presupuestoHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-1 block font-display text-3xl font-bold text-white transition-colors hover:text-laser-100 sm:text-4xl"
+                    className="mt-1 block whitespace-nowrap font-display text-[clamp(1.5rem,7vw,1.875rem)] font-bold text-white transition-colors hover:text-laser-100 sm:text-4xl"
                   >
                     {site.whatsappDisplay}
                   </a>
@@ -139,7 +140,7 @@ export function Contact() {
 
               <CtaButton href={presupuestoHref} size="lg" className="w-full md:w-auto">
                 <WhatsappIcon className="size-5" />
-                Solicitar presupuesto por WhatsApp
+                Solicitar presupuesto
               </CtaButton>
             </div>
           </div>
@@ -147,28 +148,24 @@ export function Contact() {
 
         {/* Other methods grid */}
         <RevealGroup
-          className="mx-auto mt-6 grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5"
+          className="mx-auto mt-6 grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-3"
           stagger={0.07}
         >
           {methods.map((m) => {
             const Icon = m.Icon;
             const inner = (
-              <div className="group relative flex h-full flex-col items-center gap-3 overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5 text-center transition-all duration-500 hover:border-laser-500/40 hover:bg-laser-500/[0.05]">
-                <div className="flex size-12 items-center justify-center rounded-xl border border-laser-500/20 bg-laser-500/10 text-laser-200 transition-all duration-500 group-hover:scale-110 group-hover:text-white group-hover:shadow-glow-sm">
+              <div className="group relative flex h-full items-center gap-4 overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5 sm:flex-col sm:gap-3 sm:text-center transition-all duration-500 hover:border-laser-500/40 hover:bg-laser-500/[0.05]">
+                <div className="flex size-12 shrink-0 items-center justify-center rounded-xl border border-laser-500/20 bg-laser-500/10 text-laser-200 transition-all duration-500 group-hover:scale-110 group-hover:text-white group-hover:shadow-glow-sm">
                   <Icon className="size-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-sm font-medium text-white">{m.label}</p>
-                  <p className="mt-0.5 break-words text-xs text-muted-foreground">
+                  <p className="mt-0.5 text-xs [overflow-wrap:anywhere] text-muted-foreground">
                     {m.value}
                   </p>
                 </div>
-                {m.soon ? (
-                  <span className="rounded-full border border-white/10 px-2 py-0.5 text-[10px] uppercase tracking-wider text-muted-foreground">
-                    Pronto
-                  </span>
-                ) : (
-                  <ArrowUpRight className="size-4 text-laser-300/0 transition-all duration-500 group-hover:text-laser-300" />
+                {m.href && (
+                  <ArrowUpRight className="ml-auto size-4 shrink-0 text-laser-300 transition-all duration-500 sm:ml-0 sm:text-laser-300/0 sm:group-hover:text-laser-300" />
                 )}
                 <div className="pointer-events-none absolute -bottom-8 left-1/2 size-24 -translate-x-1/2 rounded-full bg-laser-500/0 blur-2xl transition-all duration-500 group-hover:bg-laser-500/20" />
               </div>
@@ -176,8 +173,8 @@ export function Contact() {
 
             return (
               <RevealChild key={m.label} className="h-full">
-                {m.soon ? (
-                  <div className="h-full cursor-default opacity-70">{inner}</div>
+                {!m.href ? (
+                  inner
                 ) : (
                   <TiltCard intensity={7} glow={false} className="h-full">
                     <a
