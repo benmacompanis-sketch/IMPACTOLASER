@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei";
 
@@ -33,6 +33,15 @@ export default function WebglBackground({ tier = "high" }: { tier?: PerfTier }) 
   // siguen siendo los mismos y la transición no se nota.
   const scaleRef = useRef(1);
 
+  // El medidor arranca cuando la web ya abrió. Midiendo durante la carga creía
+  // que la máquina era lenta y cambiaba la resolución del fondo a mitad de la
+  // apertura, que se ve como un salto.
+  const [measuring, setMeasuring] = useState(false);
+  useEffect(() => {
+    const t = window.setTimeout(() => setMeasuring(true), 4000);
+    return () => window.clearTimeout(t);
+  }, []);
+
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
       <Canvas
@@ -42,21 +51,23 @@ export default function WebglBackground({ tier = "high" }: { tier?: PerfTier }) 
         style={{ background: "transparent" }}
       >
         <fog attach="fog" args={["#04060d", 9, 22]} />
-        <PerformanceMonitor
-          flipflops={3}
-          onIncline={() => {
-            setDpr(cfg.ceil);
-            scaleRef.current = 1;
-          }}
-          onDecline={() => {
-            setDpr(cfg.declineDpr);
-            scaleRef.current = 0.62;
-          }}
-          onFallback={() => {
-            setDpr(0.85);
-            scaleRef.current = 0.42;
-          }}
-        />
+        {measuring && (
+          <PerformanceMonitor
+            flipflops={3}
+            onIncline={() => {
+              setDpr(cfg.ceil);
+              scaleRef.current = 1;
+            }}
+            onDecline={() => {
+              setDpr(cfg.declineDpr);
+              scaleRef.current = 0.62;
+            }}
+            onFallback={() => {
+              setDpr(0.85);
+              scaleRef.current = 0.42;
+            }}
+          />
+        )}
         <Suspense fallback={null}>
           <ParticleField quality={cfg.quality} scaleRef={scaleRef} />
         </Suspense>

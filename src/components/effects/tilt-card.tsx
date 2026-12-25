@@ -1,9 +1,8 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { motion, useMotionTemplate, useMotionValue, useSpring } from "framer-motion";
 
-import { useHasFinePointer } from "@/hooks/use-media-query";
 import { cn } from "@/lib/utils";
 
 interface TiltCardProps {
@@ -26,7 +25,14 @@ export function TiltCard({
   glow = true,
 }: TiltCardProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const hasFinePointer = useHasFinePointer();
+  // El 3D se activa recién cuando el mouse entra por primera vez a la tarjeta.
+  // Sin eso cada una arrastra una capa de GPU propia (perspective + preserve-3d)
+  // aunque nadie la toque: en celular eran ~30 capas de puro costo, y pasado el
+  // límite de memoria Safari deja de pintar zonas enteras.
+  // El elemento es siempre el mismo (motion.div) a propósito: antes se cambiaba
+  // un <div> por otro al hidratar, y React rearmaba ~520 nodos de golpe en plena
+  // intro. Esa era la trabadita al abrir la web.
+  const [active, setActive] = useState(false);
 
   const rx = useMotionValue(0);
   const ry = useMotionValue(0);
@@ -39,7 +45,7 @@ export function TiltCard({
   const glowBg = useMotionTemplate`radial-gradient(420px circle at ${mx}% ${my}%, rgba(47,139,255,0.18), transparent 60%)`;
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!hasFinePointer || !ref.current) return;
+    if (!ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
@@ -56,30 +62,22 @@ export function TiltCard({
     my.set(50);
   };
 
-  // El 3D sólo se monta donde hay puntero fino. Sin esto, cada tarjeta arrastra
-  // una capa de GPU propia (perspective + preserve-3d + translateZ) aunque el
-  // efecto no se pueda usar nunca: en celular eran ~30 capas de puro costo, y
-  // pasado el límite de memoria Safari deja de pintar zonas enteras.
-  // El hook arranca en false, así que tampoco pesan durante la carga inicial
-  // en escritorio; el tilt se activa apenas hidrata.
-  if (!hasFinePointer) {
-    return <div className={cn("group relative rounded-2xl", className)}>{children}</div>;
-  }
-
   return (
     <motion.div
       ref={ref}
-      onMouseMove={handleMove}
-      onMouseLeave={reset}
-      style={{ rotateX, rotateY, transformPerspective: 1100 }}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setActive(true)}
+      onMouseMove={active ? handleMove : undefined}
+      onMouseLeave={active ? reset : undefined}
+      style={active ? { rotateX, rotateY, transformPerspective: 1100 } : undefined}
       whileHover={{ y: -6 }}
       transition={{ type: "spring", stiffness: 300, damping: 22 }}
       className={cn(
-        "group relative transform-gpu rounded-2xl [transform-style:preserve-3d]",
+        "group relative rounded-2xl",
+        active && "transform-gpu [transform-style:preserve-3d]",
         className
       )}
     >
-      {glow && (
+      {glow && active && (
         <motion.div
           aria-hidden
           className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-500 group-hover:opacity-100"

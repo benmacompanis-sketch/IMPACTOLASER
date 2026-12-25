@@ -57,11 +57,12 @@ export function PerfProvider() {
       }
     };
 
-    // Start after the first paint settles so the watchdog doesn't measure load jank.
+    // Start once the intro (up to 4.85s) is over, so the watchdog doesn't mistake
+    // load work for a slow device and switch tiers while the site is opening.
     const startTimer = window.setTimeout(() => {
       windowStart = performance.now();
       raf = requestAnimationFrame(tick);
-    }, 1500);
+    }, 5500);
 
     return () => {
       stopped = true;

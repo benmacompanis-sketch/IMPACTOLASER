@@ -18,11 +18,12 @@ const container: Variants = {
 };
 
 const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 24, filter: "blur(8px)" },
+  // Sin desenfoque: animarlo obliga a repintar cada cuadro, justo cuando el
+  // navegador también está disolviendo la intro.
+  hidden: { opacity: 0, y: 24 },
   show: {
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
     transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
   },
 };

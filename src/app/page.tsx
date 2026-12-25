@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { memo, useCallback, useState } from "react";
 
 import { Intro } from "@/components/sections/intro";
 import { Navbar } from "@/components/layout/navbar";
@@ -19,6 +19,29 @@ import { Contact } from "@/components/sections/contact";
 import { WhatsappCtaBand } from "@/components/sections/whatsapp-cta-band";
 import { WhatsappFloat } from "@/components/shared/whatsapp-float";
 
+/**
+ * Todo lo que va debajo del hero. Va memoizado porque no depende de `started`:
+ * sin esto, al terminar la intro React recalculaba las 12 secciones justo
+ * mientras se disolvía el logo y entraba el hero, y se notaba como una traba.
+ */
+const Sections = memo(function Sections() {
+  return (
+    <>
+      <Technology />
+      <WhatWeRemove />
+      <Surfaces />
+      <Applications />
+      <WhatsappCtaBand />
+      <Comparison />
+      <Stats />
+      <Process />
+      <Testimonials />
+      <Faq />
+      <Contact />
+    </>
+  );
+});
+
 export default function Home() {
   const [started, setStarted] = useState(false);
   const handleStart = useCallback(() => setStarted(true), []);
@@ -31,17 +54,7 @@ export default function Home() {
 
       <main className="relative">
         <Hero started={started} />
-        <Technology />
-        <WhatWeRemove />
-        <Surfaces />
-        <Applications />
-        <WhatsappCtaBand />
-        <Comparison />
-        <Stats />
-        <Process />
-        <Testimonials />
-        <Faq />
-        <Contact />
+        <Sections />
       </main>
 
       <Footer />
