@@ -148,7 +148,7 @@ export function Contact() {
 
         {/* Other methods grid */}
         <RevealGroup
-          className="mx-auto mt-6 grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-3"
+          className="mx-auto mt-6 grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
           stagger={0.07}
         >
           {methods.map((m) => {

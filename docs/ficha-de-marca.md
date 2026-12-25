@@ -14,7 +14,8 @@ agua, sin químicos y sin abrasivos. El dueño es quien opera la máquina.
 - Web: https://impactolaser.vercel.app
 - Ubicación: Buenos Aires, Argentina
 - Instagram: @impactolaser.arg
-- TikTok, YouTube y Facebook: todavía no existen. No poner usuarios inventados.
+- Facebook: Impacto Laser (https://www.facebook.com/share/1VPccYpYJ1/)
+- TikTok y YouTube: todavía no existen. No poner usuarios inventados.
 
 ## Nombre y slogan
 

@@ -67,9 +67,9 @@ export const socials: Social[] = [
   {
     key: "facebook",
     label: "Facebook",
-    handle: "Próximamente",
-    href: "",
-    soon: true,
+    handle: "Impacto Laser",
+    href: "https://www.facebook.com/share/1VPccYpYJ1/",
+    soon: false,
   },
 ];
 
