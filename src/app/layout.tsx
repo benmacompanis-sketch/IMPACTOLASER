@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 
 import { AppProviders } from "@/components/providers/app-providers";
-import { site } from "@/lib/site";
+import { site, socials } from "@/lib/site";
 import "./globals.css";
 
 // Ninguna fuente se precarga: durante la intro no se ve texto, así que pueden
@@ -38,10 +38,13 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+// Marca + servicio + zona: lo que alguien escribe en Google para encontrarnos.
+const title = `${site.name} | Limpieza láser en Buenos Aires`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Limpieza laser de alta precisión`,
+    default: title,
     template: `%s · ${site.name}`,
   },
   description: site.description,
@@ -71,12 +74,12 @@ export const metadata: Metadata = {
     locale: "es_AR",
     url: site.url,
     siteName: site.name,
-    title: `${site.name} — Limpieza laser de alta precisión`,
+    title,
     description: site.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Limpieza laser de alta precisión`,
+    title,
     description: site.description,
   },
   robots: {
@@ -94,19 +97,46 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: site.name,
-  description: site.description,
-  url: site.url,
-  email: site.email,
-  image: `${site.url}/logo.jpg`,
-  slogan: site.slogan,
-  areaServed: "AR",
-  knowsAbout: [
-    "Limpieza laser",
-    "Restauración de patrimonio",
-    "Remoción de óxido y pintura",
-    "Ablación laser industrial",
+  "@graph": [
+    // De acá toma Google el nombre que muestra arriba del resultado. Sin este
+    // bloque mostraba "Vercel", el dueño del dominio.
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      name: site.name,
+      alternateName: ["Impacto Láser", "Impacto Laser"],
+      url: `${site.url}/`,
+      inLanguage: "es-AR",
+      publisher: { "@id": `${site.url}/#negocio` },
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": `${site.url}/#negocio`,
+      name: site.name,
+      alternateName: "Impacto Laser",
+      description: site.description,
+      url: `${site.url}/`,
+      email: site.email,
+      telephone: site.phone,
+      image: `${site.url}/logo.jpg`,
+      logo: `${site.url}/logo.jpg`,
+      slogan: site.slogan,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Buenos Aires",
+        addressCountry: "AR",
+      },
+      areaServed: "AR",
+      // Le confirma a Google que esas cuentas son del mismo negocio.
+      sameAs: socials.filter((s) => !s.soon).map((s) => s.href),
+      knowsAbout: [
+        "Limpieza láser",
+        "Restauración de patrimonio",
+        "Remoción de óxido y pintura",
+        "Limpieza de fachadas",
+        "Ablación láser industrial",
+      ],
+    },
   ],
 };
 

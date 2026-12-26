@@ -4,14 +4,14 @@
  */
 
 export const site = {
-  name: "IMPACTO LASER",
+  name: "IMPACTO LÁSER",
   brand: {
     impacto: "IMPACTO",
     laser: "LASER",
   },
   slogan: "Limpieza y restauración sin dañar superficies",
   description:
-    "Limpieza laser de alta precisión: removemos pintura, óxido, grasa y contaminantes sin agua, sin químicos y sin abrasivos. Tecnología industrial que respeta la superficie original.",
+    "Limpieza láser en Buenos Aires. IMPACTO LÁSER saca pintura, óxido, grasa y grafitis de fachadas, metales y maquinaria, sin agua, químicos ni abrasivos.",
   // Cambiar a "https://impactolaser.com" solo si se compra ese dominio.
   url: "https://impactolaser.vercel.app",
   // WhatsApp / teléfono: +54 9 11 5876-1471 (formato internacional para wa.me)
@@ -82,7 +82,7 @@ export const navLinks = [
 ] as const;
 
 const whatsappMessage =
-  "Hola IMPACTO LASER 👋 Quisiera solicitar un presupuesto de limpieza laser.";
+  "Hola IMPACTO LÁSER 👋 Quisiera solicitar un presupuesto de limpieza laser.";
 
 /** Deep link to WhatsApp prefilled with a budget-request message. */
 export const presupuestoHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
